@@ -4,6 +4,7 @@ const nodes={Gate:[70,210],Atrium:[245,102],Desk:[245,320],Hall:[505,102],Studio
 const tracks=['70 210 70 102 245 102','70 210 70 320 245 320','245 102 505 102','245 320 505 102','245 102 245 320','505 102 505 320','245 320 505 320','505 320 690 320 690 210','505 102 690 102 690 210','70 210 137 210 245 102','245 102 295 52 455 52 505 102']
 el('model').innerHTML=edges.map(([a,b,t,k,name,,c])=>'<p>'+a+' → '+b+' / '+t+' min / '+k+(name?' / '+name+' AED '+c:'')+'</p>').join('')
 function render(){
+ el('notice').textContent=''
  const budget=+el('budget').value,limit=+el('limit').value,out=el('out').checked,goal=el('goal').value
  el('amount').value=budget;el('mins').value=limit
  document.querySelector('h1').textContent=goal+' access'
@@ -21,7 +22,7 @@ function render(){
  const bit=1<<i
  if((p.mask|veto)&bit){
  const alt=veto&bit?null:solve(budget,out,goal,limit,veto|bit)
- html+='<div class="order"><div><b>'+name+'</b><br>'+owner+' · AED '+c+'<br>'+a+' → '+b+(alt?'<br><small>IF REMOVED '+alt.count+'/3 · AED '+alt.cost+'</small>':'')+'</div><button data-bit="'+i+'">'+(veto&bit?'Restore':'Reject')+'</button></div>'
+ html+='<div class="order"><div><b>'+name+'</b><br>'+owner+' · AED '+c+'<br>'+a+' → '+b+(alt?'<br><small>AFTER REPLANNING '+alt.count+'/3 · AED '+alt.cost+'</small>':'')+'</div><button data-bit="'+i+'">'+(veto&bit?'Restore':'Reject')+'</button></div>'
  }})
  el('result').innerHTML=html
  audit({budget,out,goal,limit,blocked:veto},p)
@@ -29,7 +30,7 @@ function render(){
 el('routes').onclick=e=>{const b=e.target.closest('button');if(b){selected=+b.dataset.profile;render();el('routes').children[selected].focus()}}
 el('result').onclick=e=>{if(e.target.dataset.bit!==undefined){veto^=1<<Number(e.target.dataset.bit);render()}}
 for(const id of ['budget','limit','goal','out'])el(id).oninput=render
-el('reset').onclick=()=>{selected=2;veto=0;el('goal').value='Studio';el('out').checked=true;el('budget').value=400;el('limit').value=20;render()}
+el('reset').onclick=()=>{el('notice').textContent='';el('incident').value='Both lifts offline. Studio. AED 640. 20 minutes.';selected=2;veto=0;el('goal').value='Studio';el('out').checked=true;el('budget').value=320;el('limit').value=20;render()}
 el('print').onclick=()=>window.print()
 let packet
 function audit(input,plan){
@@ -43,7 +44,7 @@ function audit(input,plan){
  const actions=p=>p.losses.map(l=>edges[Math.log2(l.bit)][4]).join(' + ')||'No changes needed'
  const rows=standard.losses.map(l=>'<div class="order"><span>Lose '+edges[Math.log2(l.bit)][4].toLowerCase()+'</span><b>'+l.remaining+'/3 remain</b></div>').join('')
  const outcome=!robust?'No complete fallback. Escalate to operations.':robust.cost>input.budget?'Hold • AED '+(robust.cost-input.budget)+' over budget':'Within budget • site review required'
- el('audit').innerHTML='<h2>Worst case · '+standard.worst+'/3 profiles</h2>'+rows+'<p>Each change is removed separately without replacement.</p><h2>'+outcome+'</h2>'+(robust?'<p>Resilient proposal · AED '+robust.cost+'<br>'+actions(robust)+'</p>':'')+'<p>'+checked+' combinations replayed. Costs assume all proposed changes are prepared together. Compatibility and setup times need staff confirmation.</p>'
+ el('audit').innerHTML='<h2>Without replanning · '+standard.worst+'/3 profiles</h2>'+rows+'<p>Each change is removed separately without replacement.</p><h2>'+outcome+'</h2>'+(robust?'<p>Resilient proposal · AED '+robust.cost+'<br>'+actions(robust)+'</p>':'')+'<p>'+checked+' combinations replayed. Costs assume all proposed changes are prepared together. Compatibility and setup times need staff confirmation.</p>'
  packet={mode:'simulation',input,standard,robust:robust||null,checked,outcome,edges,profiles,approved:false}
  el('review').disabled=false
  el('deny').textContent=veto&64?'Release annex veto':'Annex booked'

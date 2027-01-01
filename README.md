@@ -1,8 +1,12 @@
 # RouteWeave
 
+[Launch the simulation](https://ashokr9.github.io/routeweave/) · [Compare fallback plans](https://ashokr9.github.io/routeweave/rehearsal.html)
+
+A browser-based planner for testing venue access when a proposed intervention falls through. This is a fictional rehearsal, developed with AI assistance.
+
 Open index.html in a current browser. No installation, network, account or API key is required. Run node test.js to exercise the search engine.
 
-Try Studio with both lifts unavailable and a 20-minute limit. Set AED 300, then 400. Reject the ground annex. Print the revised work orders for review. Reset clears the exclusions.
+Try Studio with both lifts unavailable and a 20-minute limit. Start at AED 320 and compare the AED 640 fallback. Reject the ground annex. Print the revised work orders for review. Reset clears the exclusions.
 
 ## How it works
 
