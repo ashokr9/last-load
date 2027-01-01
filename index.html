@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RouteWeave | Venue operations</title>
+<link rel="stylesheet" href="style.css">
+<header><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M1 8H11L27 26H37M1 26H11L27 8H37" fill="none" stroke="#baf565" stroke-width="5"/></svg>RouteWeave<small>VENUE OPERATIONS</small><button id="print">Print crew brief ↗</button></header>
+<main><div class="title"><div><small>REHEARSAL 01 &nbsp; / &nbsp; DUBAI</small><h1>Studio access</h1></div><button id="export">Download crew brief</button><button id="reset">↺ Reset scenario</button></div>
+<div class="layout"><section><div class="bar"><b>Venue network</b><small id="status"></small></div><div id="map"></div><div id="routes"></div><div id="path"></div>
+<div class="lab"><small>01 / INCIDENT DESK</small>
+<label for="incident">Describe a change using the format below</label>
+<input id="incident" maxlength="150" value="Both lifts offline. Studio. AED 640. 20 minutes.">
+<p>Optional final sentence — Annex booked. Other choices include Hall or Lifts online. Keep the same order.</p>
+<button id="run">Analyse incident</button> <button id="deny">Annex booked</button>
+<p id="notice" role="status"></p>
+<hr><small>02 / SINGLE FAILURE TEST</small><div id="audit" aria-live="polite"></div>
+<button id="review">Download review packet</button> <a href="rehearsal.html">Compare plans ↗</a></div></section>
+<aside><h2>Operating conditions</h2><label>Destination<select id="goal"><option>Studio</option><option>Hall</option></select></label>
+<label>Lift outage<input id="out" type="checkbox" checked></label>
+<label>Budget <b>AED <output id="amount"></output></b><input id="budget" type="range" min="0" max="1500" step="10" value="400"></label>
+<label>Travel limit <b><output id="mins"></output> min</b><input id="limit" type="range" min="10" max="30" value="20"></label>
+<div id="result" aria-live="polite"></div></aside></div>
+<details><summary>Network assumptions and cost model</summary><div id="model"></div></details>
+<footer>Fictional venue · Offline simulation · Verify every route with venue staff before use. No capacity checks or emergency routing.</footer></main>
+<script src="agent.js"></script><script src="stress.js"></script><script src="brief.js"></script><script src="ui.js"></script></html>
+
