@@ -1,32 +1,28 @@
-# RouteWeave
+# Last Load
 
-[Launch the simulation](https://ashokr9.github.io/routeweave/) · [Compare fallback plans](https://ashokr9.github.io/routeweave/rehearsal.html)
+[Open dispatch](https://ashokr9.github.io/routeweave/)
 
-A browser-based planner for testing venue access when a proposed intervention falls through. This is a fictional rehearsal, developed with AI assistance.
+At 18:00 an exhibition has two hours left to clear the hall. Which whole lots can two vans deliver and whose deadline is worth renegotiating?
 
-Open index.html in a current browser. No installation, network, account or API key is required. Run node test.js to exercise the search engine.
+Open index.html directly. No account, model key, network requests from the app, or installation. All examples are fictional. This prototype uses symbolic planning, not a hosted language model. Developed with AI assistance.
 
-Try Studio with both lifts unavailable and a 20-minute limit. Start at AED 320 and compare the AED 640 fallback. Reject the ground annex. Print the revised work orders for review. Reset clears the exclusions.
+## Try the decision loop
 
-## How it works
+Decline the first request. Simulate the second recipient agreeing. Turn off Van 2. Check the changed manifest, approve a simulated run, then edit the delay to cancel the run. Export a JSON record for review. No dispatches or messages leave the device.
 
-A symbolic planning agent enumerates intervention subsets and runs uniform-cost search over (location, session visited) states for each requirement set. It maximizes the number of feasible profiles, minimizes spend, then minimizes combined journey time. A veto removes an action from subsequent searches. A separate full-coverage calculation explains budget gaps.
+## Model
+
+All lots are ready at shift start, with fixed round-trip durations including the return to the hall. Each accepted lot can be skipped or assigned once to a suitable van. With a common release time and deadlines only, swapping any adjacent inverted deadlines preserves feasibility. Searching assignments in deadline order therefore covers an optimal schedule. Maximize kg, then trip count, then minimize finish time. A separate pass checks time, capacity, acceptance, duplicates and mass.
+
+To find a useful request, re-solve with one deadline extended by 10, 20 or 30 minutes, no later than shift end. Choose the highest gain, preferring a smaller extension on ties. A refusal excludes that recipient until reset. A changed shift cancels simulated dispatch and starts a fresh proposal. No actual trips are tracked.
+
+## Reproduce
+
+Run node test.js. The independent oracle enumerates trip sequences without relying on deadline order. Across 480 combinations of fleet, delay, shift end and acceptance, the planner matched the maximum weight in every case and exceeded the heaviest-first baseline in 182. These cases reuse the same seven lots. Baseline takes heaviest eligible lots first, with the earliest available suitable van and van number as tiebreaker.
 
 ## Scope
 
-All times, costs and venue links are fictional. Each action removes one modeled barrier. No personal data, analytics, persistence, external integrations or generative model. The three profiles are test cases, not population estimates. This prototype omits capacity, setup time, real-time feeds, return trips to the entrance and interactions between changes. Never use for emergency routing or as accessibility certification. Staff must verify all changes and routes.
+No real customer or diversion claims. Confirm ownership, recipient consent, vehicle dimensions, handling, conditions, staffing and travel times before a pilot. The simulation assumes no shared dock bottleneck.
 
-Edit edges in agent.js to prototype other directed links. Each row holds origin, destination, minutes, barrier, action, responsible team and AED cost. Zero cost denotes a fixed link. Keep the graph small because subset enumeration is exponential and uses 32-bit masks.
+[DWTC industry context](https://dwtc.com/en/industry-insights/from-waste-to-net-zero-dubais-events-strive-to-go-green/) · [Event Cycle](https://www.eventcycle.org/whatwedo)
 
-## Context
-
-[Dubai Municipality](https://www.dm.gov.ae/jumeirah-beach-2-earns-gold-accessibility-certification/) describes multiple connected accessibility features at a local destination. [AccessNow](https://accessnow.com/verified/events/) provides event assessments. RouteWeave explores what happens when a previously available link fails. No partnership or field validation is implied.
-
-## Contingency rehearsal
-Open rehearsal.html for the one-change failure test. Run node benchmark.js to cross-check the planner with independent path enumeration. Each failure disables a proposed intervention without refund or replacement. Only the original modeled barrier returns. The separately priced alternative keeps all remaining interventions ready. Reports are local simulation records, never staff approvals.
-
-## Incident desk
-Use the offline controlled-English input, for example “Both lifts offline. Studio. AED 640. 20 minutes.” Try rejecting the annex. The planner uses symbolic search and an independent journey enumerator, with no hosted AI service. Download a local decision record to inspect assumptions. A single failure disables one action without replacement or refund. The resilient proposal assumes all interventions can coexist. No staff are dispatched. No personal data is required.
-
-## Live drill
-[Run the five-step demonstration](https://ashokr9.github.io/routeweave/drill.html). The annex failure in steps 2 and 5 is identical. Step 3 replans from scratch before spending. Step 4 resets the venue and increases the budget to prepare a second option in advance. Select a different loss to challenge the plan. Approval starts a simulation, and changing conditions cancel the pending sequence. No messages are sent or money spent.

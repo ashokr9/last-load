@@ -1,25 +1,13 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><title>RouteWeave | Venue operations</title>
-<link rel="stylesheet" href="style.css">
-<header><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M1 8H11L27 26H37M1 26H11L27 8H37" fill="none" stroke="#baf565" stroke-width="5"/></svg>RouteWeave<small>VENUE OPERATIONS</small><button id="print">Print report</button></header>
-<main><div class="title"><div><small>DUBAI &nbsp; / &nbsp; FICTIONAL VENUE</small><h1>Studio access</h1></div><a class="drillLink" href="drill.html">Try the live drill →</a><button id="export">Download crew brief</button><button id="reset">Reset</button></div>
-<div class="layout"><section><div class="bar"><b>Journey map</b><small id="status"></small></div><div id="map"></div><div id="routes"></div><div id="path"></div>
-<div class="lab"><small>SCENARIO INPUT</small>
-<label for="incident">Try a new budget or destination</label>
-<input id="incident" autocomplete="off" spellcheck="false" maxlength="150" value="Both lifts offline. Studio. AED 640. 20 minutes.">
-<p>Use Studio or Hall, lifts online or offline. Add “Annex booked.” to exclude that option. Do not enter personal details.</p>
-<button id="run">Analyse incident</button> <button id="deny">Annex booked</button>
-<p id="notice" role="status"></p>
-<hr><small>SINGLE FAILURE TEST</small><div id="audit" aria-live="polite"></div>
-<button id="review">Download review packet</button> <a href="rehearsal.html">Compare plans ↗</a></div></section>
-<aside><h2>Operating conditions</h2><label>Destination<select id="goal"><option>Studio</option><option>Hall</option></select></label>
-<label>Lift outage<input id="out" type="checkbox" checked></label>
-<label>Budget <b>AED <output id="amount"></output></b><input id="budget" type="range" min="0" max="1500" step="10" value="320"></label>
-<label>Travel limit <b><output id="mins"></output> min</b><input id="limit" type="range" min="10" max="30" value="20"></label>
-<div id="result" aria-live="polite"></div></aside></div>
-<details><summary>Network assumptions and cost model</summary><div id="model"></div></details>
-<footer>Fictional venue · Offline simulation · Verify every route with venue staff before use. No capacity checks or emergency routing.</footer></main>
-<script src="agent.js"></script><script src="stress.js"></script><script src="brief.js"></script><script src="ui.js"></script></html>
-
-
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Last Load · Dispatch</title><link rel="stylesheet" href="dispatch.css">
+<header><div><i></i> LAST LOAD</div><small>DUBAI &nbsp; / &nbsp; EXHIBITION BREAKDOWN</small><button id="reset">Reset shift</button></header>
+<main><div class="heading"><div><small>HALL 04 &nbsp; / &nbsp; FICTIONAL SHIFT</small><h1>Two hours to clear the hall.</h1></div><button id="save">Export manifest ↓</button></div>
+<div class="grid"><section><canvas width="1280" height="720" id="sheet" aria-label="Proposed van schedule. Text equivalent in the manifest."></canvas>
+<div id="summary" role="status"></div><div class="toolbar"><label><input id="van0" type="checkbox" checked> Van 1 · 300 kg</label><label><input id="van1" type="checkbox" checked> Van 2 · 200 kg</label><label>Delay <select id="hold"><option value="0">None</option><option value="10">10 min</option><option value="20">20 min</option><option value="30">30 min</option></select></label></div></section>
+<aside><small>DISPATCH DESK</small><h2 id="call"></h2><p id="reason"></p><div id="choice"><button id="yes">Simulate agreement</button> <button id="no">Decline</button></div><hr><small>SHIFT LOG</small><ol id="log"></ol><button id="approve">Approve simulated dispatch</button><p id="progress" role="status"></p></aside></div>
+<h2>Collection manifest</h2><p>Tick a lot only if its recipient has accepted it. Edit the weight, trip duration or return deadline to recalculate. Times are minutes from 18:00.</p>
+<div class="scroll"><table><thead><tr><th>Accepted</th><th>Lot</th><th>Recipient</th><th>kg</th><th>Trip</th><th>Due</th><th>Assignment</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>How to read this plan</summary><p>Each van makes one round trip per lot. The solver checks the load limit, recipient acceptance, return deadline and shift end. It maximizes planned kilograms, then lot count, then earliest finish. The comparison takes heavier loads first and assigns the earliest available suitable van. The desk tries one extension at a time, in ten-minute increments up to thirty minutes. No changes to a deadline are applied without a simulated agreement.</p><p>All data is fictional. All lots are ready at opening. Travel times include loading, delivery and return. Vehicle dimensions, traffic, staffing and material condition require on-site checks. No requests are sent. Planned weight is not measured waste diversion.</p></details>
+<footer>Last Load &nbsp; / &nbsp; Local simulation · No personal data required · No physical deliveries</footer></main>
+<script src="engine.js"></script><script src="board.js"></script><script src="dispatch.js"></script></html>
