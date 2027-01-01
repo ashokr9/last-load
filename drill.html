@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>RouteWeave | Disruption drill</title><link rel="stylesheet" href="style.css">
+<header>RouteWeave <small>DISRUPTION DRILL</small><button id="home">Open planner ↗</button></header>
+<main><h1>Can the backup fail?</h1>
+<p>Run five steps from the pitch or choose a budget and withdraw any proposed measure. Each profile must reach the studio and exit within twenty minutes.</p>
+<div class="title" id="steps"></div>
+<canvas id="board" width="1280" height="720" aria-label="Journey map for the combined profile"></canvas>
+<p id="live" role="status"></p>
+<div class="layout"><section class="lab"><h2>Test a plan</h2>
+<label>Budget in AED<input type="number" min="0" max="2000" value="320" id="cap"></label>
+<label>Prefer a plan that survives one loss<input type="checkbox" id="prefer"></label>
+<label>Simulate losing one planned measure<select id="loss"></select></label>
+<button id="block">Exclude failed measure and replan</button> <button id="clear">Reset drill</button></section>
+<aside><h2>Proposed assignments</h2><div id="tasks"></div><button id="approve">Approve for simulation</button><div id="log" role="status"></div></aside></div>
+<footer>One fictional venue. Costs are illustrative. Each failure restores the original barrier without a refund. Replanning starts a fresh proposal before money is spent. Staff must verify all real changes. No emergency guidance.</footer></main>
+<script src="agent.js"></script><script src="stress.js"></script><script src="replay.js"></script><script src="drill.js"></script></html>

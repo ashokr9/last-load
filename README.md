@@ -27,3 +27,6 @@ Open rehearsal.html for the one-change failure test. Run node benchmark.js to cr
 
 ## Incident desk
 Use the offline controlled-English input, for example “Both lifts offline. Studio. AED 640. 20 minutes.” Try rejecting the annex. The planner uses symbolic search and an independent journey enumerator, with no hosted AI service. Download a local decision record to inspect assumptions. A single failure disables one action without replacement or refund. The resilient proposal assumes all interventions can coexist. No staff are dispatched. No personal data is required.
+
+## Live drill
+[Run the five-step demonstration](https://ashokr9.github.io/routeweave/drill.html). The annex failure in steps 2 and 5 is identical. Step 3 replans from scratch before spending. Step 4 resets the venue and increases the budget to prepare a second option in advance. Select a different loss to challenge the plan. Approval starts a simulation, and changing conditions cancel the pending sequence. No messages are sent or money spent.
