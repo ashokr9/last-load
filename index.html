@@ -9,5 +9,6 @@
 <h2>Collection manifest</h2><p>Tick a lot only if its recipient has accepted it. Edit the weight, trip duration or return deadline to recalculate. Times are minutes from 18:00.</p>
 <div class="scroll"><table><thead><tr><th>Accepted</th><th>Lot</th><th>Recipient</th><th>kg</th><th>Trip</th><th>Due</th><th>Assignment</th></tr></thead><tbody id="rows"></tbody></table></div>
 <details><summary>How to read this plan</summary><p>Each van makes one round trip per lot. The solver checks the load limit, recipient acceptance, return deadline and shift end. It maximizes planned kilograms, then lot count, then earliest finish. The comparison takes heavier loads first and assigns the earliest available suitable van. The desk tries one extension at a time, in ten-minute increments up to thirty minutes. No changes to a deadline are applied without a simulated agreement.</p><p>All data is fictional. All lots are ready at opening. Travel times include loading, delivery and return. Vehicle dimensions, traffic, staffing and material condition require on-site checks. No requests are sent. Planned weight is not measured waste diversion.</p></details>
-<footer>Last Load &nbsp; / &nbsp; Local simulation · No personal data required · No physical deliveries</footer></main>
+<footer>Built for the Create AI Agents Championship · Dubai Chamber of Digital Economy<br>Local simulation · No personal data required · No physical deliveries</footer></main>
 <script src="engine.js"></script><script src="board.js"></script><script src="dispatch.js"></script></html>
+

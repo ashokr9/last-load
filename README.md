@@ -1,28 +1,50 @@
 # Last Load
 
-[Open dispatch](https://ashokr9.github.io/routeweave/)
+**Which phone call could save a collection?**
 
-At 18:00 an exhibition has two hours left to clear the hall. Which whole lots can two vans deliver and whose deadline is worth renegotiating?
+A dispatch planner for exhibition teams, built for the [Create AI Agents Championship](https://www.dubaichambers.com/en/web/dubai-chamber-of-digital-economy/create-ai-agents) organised by the Dubai Chamber of Digital Economy.
 
-Open index.html directly. No account, model key, network requests from the app, or installation. All examples are fictional. This prototype uses symbolic planning, not a hosted language model. Developed with AI assistance.
+[**Open the live simulation →**](https://ashokr9.github.io/last-load/) · [Planning engine](engine.js) · [Reproduce the benchmark](test.js)
 
-## Try the decision loop
+![Two vans scheduled to collect six lots weighing 1,080 kg in a simulated two-hour shift](dispatch-preview.png)
 
-Decline the first request. Simulate the second recipient agreeing. Turn off Van 2. Check the changed manifest, approve a simulated run, then edit the delay to cancel the run. Export a JSON record for review. No dispatches or messages leave the device.
+## Try it in one minute
 
-## Model
+Two vans have until 20:00 to clear six accepted lots. Taking the heaviest loads first fits **690 kg**. Last Load fits **930 kg**, but the chairs are still in the hall.
 
-All lots are ready at shift start, with fixed round-trip durations including the return to the hall. Each accepted lot can be skipped or assigned once to a suitable van. With a common release time and deadlines only, swapping any adjacent inverted deadlines preserves feasibility. Searching assignments in deadline order therefore covers an optimal schedule. Maximize kg, then trip count, then minimize finish time. A separate pass checks time, capacity, acceptance, duplicates and mass.
+| In the dispatch desk | What changes |
+| --- | --- |
+| Select **Decline** | The art studio cannot extend its deadline. The planner tries the youth club instead. |
+| Select **Simulate agreement** | A 30-minute extension makes room for the chairs. The plan now covers **1,080 kg**. |
+| Uncheck **Van 2** | The remaining van can fit **570 kg**. The manifest explains which lots were left out. |
+| Select **Approve simulated dispatch** | Watch the trips finish. Change the delay to cancel the simulation and replan. |
 
-To find a useful request, re-solve with one deadline extended by 10, 20 or 30 minutes, no later than shift end. Choose the highest gain, preferring a smaller extension on ties. A refusal excludes that recipient until reset. A changed shift cancels simulated dispatch and starts a fresh proposal. No actual trips are tracked.
+These are planned weights from a fictional shift. No vehicles move, no recipients are contacted and no waste diversion is claimed.
 
-## Reproduce
+## How it works
 
-Run node test.js. The independent oracle enumerates trip sequences without relying on deadline order. Across 480 combinations of fleet, delay, shift end and acceptance, the planner matched the maximum weight in every case and exceeded the heaviest-first baseline in 182. These cases reuse the same seven lots. Baseline takes heaviest eligible lots first, with the earliest available suitable van and van number as tiebreaker.
+1. **Schedule.** Assign each accepted lot to one suitable van or leave it out. Maximise kilograms, then trip count, then prefer the earliest finish.
+2. **Challenge the schedule.** Try extending one deadline by 10, 20 or 30 minutes within the shift. Recommend the smallest change among those with the largest gain.
+3. **Respect the answer.** A refusal excludes that recipient from further requests until reset. An agreement changes the deadline and triggers a new search.
+4. **Verify.** Check load limits, time windows, acceptance, duplicate trips and total weight. Export the decision history as JSON for local review.
 
-## Scope
+## Evidence
 
-No real customer or diversion claims. Confirm ownership, recipient consent, vehicle dimensions, handling, conditions, staffing and travel times before a pilot. The simulation assumes no shared dock bottleneck.
+Run `node test.js` from the project folder. No dependencies are required.
 
-[DWTC industry context](https://dwtc.com/en/industry-insights/from-waste-to-net-zero-dubais-events-strive-to-go-green/) · [Event Cycle](https://www.eventcycle.org/whatwedo)
+| Synthetic benchmark | Result |
+| --- | ---: |
+| Cases matching the maximum weight from independent trip enumeration | 480 / 480 |
+| More weight scheduled than heaviest-first | 182 |
+| Equal weight | 298 |
+| Less weight | 0 |
 
+The test varies available vans, start delay, shift end and acceptance across one seven-lot inventory. The baseline selects the heaviest eligible lot and the earliest available suitable van. These tests establish behaviour on the model. Field performance remains unmeasured.
+
+## Assumptions and privacy
+
+All lots are ready at opening. Each fixed-duration trip returns to the hall. With a shared release time, ordering a van’s trips by earliest deadline preserves feasibility. A real dispatcher must check dimensions, ownership, condition, loading space, staffing and travel times.
+
+Open `index.html` locally for offline use. The app uses symbolic planning in JavaScript. It has no analytics, sign-in, API keys or hosted language model. Developed with AI assistance.
+
+[Dubai World Trade Centre on event waste](https://dwtc.com/en/industry-insights/from-waste-to-net-zero-dubais-events-strive-to-go-green/) · [Event Cycle on material reuse](https://www.eventcycle.org/whatwedo)
